@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RYVON | Men's Clothing Online</title>
+  <meta name="description" content="RYVON: men's clothing for every occasion. Shirts, t-shirts, bottomwear, ethnic wear, suits, winter wear and activewear.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Syne:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/popup.css">
+</head>
+<body data-auth-offer>
+  <script>document.documentElement.classList.add('js')</script>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-head" id="siteHead"></header>
+
+  <main>
+    <!-- Category carousel hero (model cutouts) -->
+    <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Shop by category">
+      <div class="hero-word" aria-hidden="true">RYVON</div>
+      <div class="hero-top">
+        <p class="hero-line"><strong>Men's clothing for every occasion.</strong> <span>Shirts, ethnic wear, suits, winter and activewear, all in one store.</span></p>
+        <a href="shop.html" class="btn" id="heroCta">Shop all</a>
+      </div>
+      <div class="stage" id="heroStage">
+        <div class="platform" aria-hidden="true"></div>
+        <div class="track" id="heroTrack"></div>
+      </div>
+      <p class="hero-name" id="heroName" aria-live="polite"></p>
+      <div class="hero-ctrl">
+        <button type="button" class="round" id="heroPrev" aria-label="Previous category">&#8249;</button>
+        <span class="hero-count" id="heroCount">01 / 07</span>
+        <div class="hero-bar" aria-hidden="true"><i id="heroBar"></i></div>
+        <button type="button" class="round" id="heroNext" aria-label="Next category">&#8250;</button>
+      </div>
+    </section>
+
+    <!-- Scrolling ticker -->
+    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marq"></div></div>
+
+    <!-- Trending rail -->
+    <section class="lineup">
+      <div class="lineup-head reveal">
+        <h2>Trending now</h2>
+        <div class="rail-ctrl">
+          <a href="shop.html" class="link">View all</a>
+          <button type="button" class="round" id="railPrev" aria-label="Scroll products left">&#8249;</button>
+          <button type="button" class="round" id="railNext" aria-label="Scroll products right">&#8250;</button>
+        </div>
+      </div>
+      <div class="rail" id="lineup"></div>
+    </section>
+
+    <!-- Shop by occasion -->
+    <section class="vibes">
+      <h2 class="reveal">Shop by occasion</h2>
+      <div class="vibe-row" id="vibes"></div>
+    </section>
+
+    <!-- Collections bento grid -->
+    <section class="collections">
+      <h2 class="reveal">Collections</h2>
+      <div class="bento" id="bento"></div>
+    </section>
+
+    <!-- Feature split -->
+    <section class="feature">
+      <div class="feature-img reveal"></div>
+      <div class="feature-text reveal">
+        <h2>Layer up for winter</h2>
+        <p>Heavy hoodies, bombers and puffers, cut roomy and built to last the season.</p>
+        <a href="shop.html?cat=winter" class="btn">Shop winter wear</a>
+      </div>
+    </section>
+
+    <!-- Join -->
+    <section class="join reveal" id="join"></section>
+
+    <!-- Trust strip -->
+    <section class="trust reveal">
+      <div><strong>Free delivery</strong><span>On orders above ₹1,999</span></div>
+      <div><strong>Easy returns</strong><span>7-day returns and exchange</span></div>
+      <div><strong>Pay on delivery</strong><span>Cash on delivery, no extra charge</span></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div><h3>Shop</h3><ul id="footCats"></ul></div>
+      <div><h3>Your account</h3><ul>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="checkout.html">Checkout</a></li>
+        <li><a href="#" data-open-auth="login">Log in</a></li>
+      </ul></div>
+      <div><h3>Good to know</h3><ul>
+        <li>Free delivery above ₹1,999</li>
+        <li>7-day easy returns</li>
+        <li>Cash on delivery</li>
+      </ul></div>
+    </div>
+    <nav class="footer-legal" aria-label="Policies">
+      <a href="shipping.html">Shipping</a><a href="returns.html">Returns</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a>
+    </nav>
+    <div class="footer-word">RYVON</div>
+    <p class="copy">© 2026 RYVON Men's Collection. All rights reserved.</p>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/header.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/popup.js"></script>
+</body>
+</html>

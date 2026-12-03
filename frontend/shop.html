@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop | RYVON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Syne:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+
+  <header class="site-head" id="siteHead"></header>
+
+  <main class="shop">
+    <div class="shop-top">
+      <div>
+        <h1 id="shopTitle">All products</h1>
+        <p id="shopCount" class="muted"></p>
+      </div>
+      <div class="sort">
+        <label for="sort">Sort by</label>
+        <select id="sort">
+          <option value="new">Newest</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+        </select>
+        <button class="btn filter-toggle" id="filterToggle">Filters</button>
+      </div>
+    </div>
+
+    <div class="shop-body">
+      <aside class="filters" id="filters">
+        <fieldset>
+          <legend>Category</legend>
+          <div id="fCat"></div>
+        </fieldset>
+        <fieldset id="styleSet" hidden>
+          <legend>Style</legend>
+          <div id="fStyle"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Price</legend>
+          <label><input type="radio" name="price" value="all" checked> All prices</label>
+          <label><input type="radio" name="price" value="0-999"> Under ₹1,000</label>
+          <label><input type="radio" name="price" value="1000-1999"> ₹1,000 to ₹1,999</label>
+          <label><input type="radio" name="price" value="2000-99999"> ₹2,000 and above</label>
+        </fieldset>
+        <fieldset>
+          <legend>Size</legend>
+          <div class="sizes" id="fSize"></div>
+        </fieldset>
+        <button class="clear" id="clearBtn">Clear all filters</button>
+      </aside>
+
+      <section>
+        <div class="prod-grid grid-3" id="shopGrid"></div>
+        <p class="empty" id="empty" hidden>No products here yet. Try another style or clear the filters.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <nav class="footer-legal" aria-label="Policies">
+      <a href="shipping.html">Shipping</a><a href="returns.html">Returns</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a>
+    </nav>
+    <div class="footer-word">RYVON</div>
+    <p class="copy">© 2026 RYVON Men's Collection. All rights reserved.</p>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/header.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>

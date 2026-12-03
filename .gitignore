@@ -1,0 +1,15 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Backend private configuration
+backend/config.json
+backend/data/db.json
+
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+backend/data/*.bak

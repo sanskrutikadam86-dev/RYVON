@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin | RYVON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Syne:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="adm">
+
+  <!-- Login -->
+  <main class="login" id="loginView" hidden>
+    <form class="login-box" id="loginForm">
+      <div class="logo">RYVON</div>
+      <h1>Admin login</h1>
+      <label for="pw">Password</label>
+      <input id="pw" type="password" autocomplete="current-password" required>
+      <p class="err" id="loginErr" role="alert"></p>
+      <button class="btn" type="submit">Log in</button>
+    </form>
+  </main>
+
+  <!-- App -->
+  <div id="appView" hidden>
+    <header class="adm-head">
+      <div><span class="logo">RYVON</span> <span class="adm-tag">Admin</span></div>
+      <nav class="adm-tabs" aria-label="Sections">
+        <button type="button" id="tabProducts" aria-pressed="true">Products</button>
+        <button type="button" id="tabOrders" aria-pressed="false">Orders <span class="tab-badge" id="newOrders" hidden></span></button>
+      </nav>
+      <div class="adm-head-links">
+        <a href="/" target="_blank" rel="noopener">View website</a>
+        <button type="button" class="link-btn" id="logoutBtn">Log out</button>
+      </div>
+    </header>
+
+    <main class="adm-main">
+      <section id="productsView">
+      <div class="adm-bar">
+        <h1>Products <span id="countLabel" class="muted"></span></h1>
+        <div class="adm-tools">
+          <input id="q" type="search" placeholder="Search products" aria-label="Search products">
+          <select id="fcat" aria-label="Filter by category"></select>
+          <button class="btn" type="button" id="addBtn">Add product</button>
+        </div>
+      </div>
+
+      <div class="adm-table-wrap">
+        <table class="adm-table">
+          <thead><tr><th>Photo</th><th>Name</th><th>Category and style</th><th>Price</th><th>Sizes</th><th>Stock</th><th><span class="sr">Actions</span></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p class="muted empty" id="noRows" hidden>No products yet. Click "Add product" to add your first one.</p>
+      </div>
+      </section>
+
+      <section id="ordersView" hidden>
+        <div class="adm-bar">
+          <h1>Orders <span id="ordCount" class="muted"></span></h1>
+          <div class="adm-tools">
+            <select id="ordStatus" aria-label="Filter by status">
+              <option value="">All orders</option><option value="placed">New (placed)</option><option value="packed">Packed</option>
+              <option value="shipped">Shipped</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option>
+            </select>
+            <button class="btn btn-line" type="button" id="ordRefresh">Refresh</button>
+          </div>
+        </div>
+        <div class="adm-table-wrap">
+          <table class="adm-table">
+            <thead><tr><th>Order</th><th>Date</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th><span class="sr">Actions</span></th></tr></thead>
+            <tbody id="ordRows"></tbody>
+          </table>
+          <p class="muted empty" id="noOrders" hidden>No orders yet. New orders will show up here.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Product form -->
+  <div class="adm-modal" id="formView" hidden>
+    <form class="adm-form" id="pForm" role="dialog" aria-modal="true" aria-labelledby="formTitle" novalidate>
+      <div class="adm-form-head">
+        <h2 id="formTitle">Add product</h2>
+        <button type="button" class="x" id="closeForm" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="grid">
+        <div class="f full"><label for="f-name">Product name</label><input id="f-name" maxlength="80" placeholder="e.g. Linen Shirt"></div>
+        <div class="f"><label for="f-cat">Category</label><select id="f-cat"></select></div>
+        <div class="f"><label for="f-style">Style</label><select id="f-style"></select></div>
+        <div class="f"><label for="f-price">Price (₹)</label><input id="f-price" type="number" min="1" step="1" inputmode="numeric" placeholder="1499"></div>
+        <div class="f"><label for="f-fabric">Fabric <small>(optional)</small></label><input id="f-fabric" maxlength="60" placeholder="100% cotton"></div>
+
+        <fieldset class="f full">
+          <legend>Sizes available</legend>
+          <div class="sizes" id="f-sizes"></div>
+        </fieldset>
+
+        <fieldset class="f full">
+          <legend>Colours <small>(optional, up to 8. Each colour can have its own photos)</small></legend>
+          <div id="colourRows"></div>
+          <button type="button" class="btn btn-line add-colour" id="addColour">Add a colour</button>
+          <input id="f-colour-files" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+        </fieldset>
+
+        <fieldset class="f full">
+          <legend>Stock <small>(how many pieces you have. 0 means sold out)</small></legend>
+          <div class="stock-wrap" id="stockWrap"></div>
+          <p class="muted small" id="stockHint"></p>
+        </fieldset>
+
+        <div class="f full"><label for="f-desc">Description <small>(optional)</small></label><textarea id="f-desc" rows="3" maxlength="500" placeholder="A short line about the fit and feel"></textarea></div>
+
+        <fieldset class="f full">
+          <legend>Photos <small>(first photo is the main one, up to 8)</small></legend>
+          <div class="drop" id="drop">
+            <p>Drag photos here or</p>
+            <label class="btn btn-line pick" for="f-files">Choose photos</label>
+            <input id="f-files" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+            <p class="muted small">JPG, PNG or WebP. Big phone photos are shrunk automatically.</p>
+          </div>
+          <ul class="photos" id="photos"></ul>
+        </fieldset>
+
+        <label class="check full"><input type="checkbox" id="f-featured"> Show this product on the homepage lineup</label>
+      </div>
+
+      <p class="err" id="formErr" role="alert"></p>
+      <div class="adm-form-foot">
+        <button type="button" class="btn btn-line" id="cancelForm">Cancel</button>
+        <button type="submit" class="btn" id="saveBtn">Save product</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Order detail -->
+  <div class="adm-modal" id="orderView" hidden>
+    <div class="adm-form" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+      <div class="adm-form-head"><h2 id="orderTitle">Order</h2><button type="button" class="x" id="closeOrder" aria-label="Close">&times;</button></div>
+      <div id="orderBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../js/products.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
